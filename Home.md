@@ -21,51 +21,52 @@ IPv4/IPv6 subnet calculator, CSV route file manipulation and modification tool
 1.  a gateway
 1.  a device
 1.  a comment 
-- delimitors, name of the fields describing (prefix, mask, gw, dev, comment) are fully configurable
-- subnettools output format is configurable ; you can configure a FMT (%I %m %D %G %C)
-- subnettools has a default config file (st.conf)
-- subnettools has a debug system (subnettools -D help), mostly helped me to create it
-- subnettools has a small regression testing suite
 
-LIMITS
-=======
-- file size : more than enough (aggretated a 8millions line CSV in 2-3minutes)
-- line size : 1024 (subnettools truncates too long lines)
-- comment size : 128 bytes (i butcher it if too long)
-- name of CSV fields : 32 bytes (OK unless you use stupids name to describe a prefix, mask, comment... french longest word is 26 bytes anyway, anticonstitutionnellement)
-- max number of delimiters : 30 (why would you want more?)
-- device name : 32 bytes (should be enough, but could be increased, TenGigabitethernet2/2/0.4121  is 29 bytes) 
+* delimitors, name of the fields describing (prefix, mask, gw, dev, comment) are fully configurable
+* subnettools output format is configurable ; you can configure a FMT (%I %m %D %G %C)
+* subnettools has a default config file (st.conf)
+* subnettools has a debug system (subnettools -D help), mostly helped me to create it
+* subnettools has a small regression testing suite
+
+# LIMITS
+
+* file size : more than enough (aggretated a 8millions line CSV in 2-3minutes)
+* line size : 1024 (subnettools truncates too long lines)
+* comment size : 128 bytes (i butcher it if too long)
+* name of CSV fields : 32 bytes (OK unless you use stupids name to describe a prefix, mask, comment... french longest word is 26 bytes anyway, anticonstitutionnellement)
+* max number of delimiters : 30 (why would you want more?)
+* device name : 32 bytes (should be enough, but could be increased, TenGigabitethernet2/2/0.4121  is 29 bytes) 
 
 it should work OK today for most functions
 
-CSV format 
-===========
-- Input subnet/routes files SHOULD have a CSV header describing its structure (prefix, mask,, GW, comment, etc...)
-- Input subnet/routes files without a CSV header are assumed to be : prefix;mask;GW;comment or prefix;mask;comment
-- default CSV header is "prefix;mask;device;GW;comment"
-- CSV header can be changed by using the configuration file (subnettools confdesc for more info)
-- Input IPAM CSV MUST have a CSV header; there is a defaut header, but it is derived from my company's one
-- So IPAM CSV header MUST be described in the configuration file
+# CSV format 
 
-OUTPUT FMT
-==========
-- %I  : the prefix
-- %N  : the network address of the prefix
-- %B  : the 'broadcast' address of the prefix (last subnet IP, since IPv6 has no broadcast)
-- %G  : the gateway (next-hop)
-- %m  : the subnet mask (prefix length notation)
-- %M  : for IPv4, the mask in Dotted Decimal Notation; for IPv6 I DO REFUSE and print prefix length
-- %D  : the device
-- %C  : the comment
-- %U  : upper subnet of %I (lower subnet of 10.1.3.0/24 is 10.1.2.0/24)
-- %L  : lower subnet 
-- %P  : prefix/mask
+* Input subnet/routes files SHOULD have a CSV header describing its structure (prefix, mask,, GW, comment, etc...)
+* Input subnet/routes files without a CSV header are assumed to be : prefix;mask;GW;comment or prefix;mask;comment
+* default CSV header is "prefix;mask;device;GW;comment"
+* CSV header can be changed by using the configuration file (subnettools confdesc for more info)
+* Input IPAM CSV MUST have a CSV header; there is a defaut header, but it is derived from my company's one
+* So IPAM CSV header MUST be described in the configuration file
+
+# OUTPUT FMT
+
+* %I  : the prefix
+* %N  : the network address of the prefix
+* %B  : the 'broadcast' address of the prefix (last subnet IP, since IPv6 has no broadcast)
+* %G  : the gateway (next-hop)
+* %m  : the subnet mask (prefix length notation)
+* %M  : for IPv4, the mask in Dotted Decimal Notation; for IPv6 I DO REFUSE and print prefix length
+* %D  : the device
+* %C  : the comment
+* %U  : upper subnet of %I (lower subnet of 10.1.3.0/24 is 10.1.2.0/24)
+* %L  : lower subnet 
+* %P  : prefix/mask
 %I, %N, %B and %G MAY be followed by a IPv6 address compression level (0, 1, 2, 3)
 
-- compression level 0 : No compression at all
-- compression level 1 : remove leading 0
-- compression level 2 : remove consecutives 16bits blocks of zero
-- compression level 3 : level 2 + print IPv4 Mapped & IPv4 compatible address in mixed IPv4 / IPv6 format
+-1 compression level 0 : No compression at all
+-1 compression level 1 : remove leading 0
+-1 compression level 2 : remove consecutives 16bits blocks of zero
+-1 compression level 3 : level 2 + print IPv4 Mapped & IPv4 compatible address in mixed IPv4 / IPv6 format
 
 The character % MAY be followed by a field width (see printf man pages); this can help to align the results vertically, but please note in case width is smaller
 than ouptut string, it WILL NOT be truncated
