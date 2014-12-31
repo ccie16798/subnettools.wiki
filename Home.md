@@ -5,22 +5,22 @@ subnet file tool !
 IPv4/IPv6 subnet calculator, CSV route file manipulation and modification tool 
 
 # FEATURES
-* - CSV files comparison (common routes, missing routes)
-* - CSV subnet file COMMENT extraction from an IPAM file (IPAM format fully dynamic)
-* - Random file grepping for subnets
-* - CSV route files simplification (duplicates removal, sorting)
-* - subnet arithmetics (convert mask notation to/from CIDR, compute Network Address, Broadcast address...)
-* - subnet aggregation
-* - converting 'sh ip route' files to a CSV
-* - native IPv6 & IPv4 support
-* - IPv4 & IPv6 address information 
+* CSV files comparison (common routes, missing routes)
+* CSV subnet file COMMENT extraction from an IPAM file (IPAM format fully dynamic)
+* Random file grepping for subnets
+* CSV route files simplification (duplicates removal, sorting)
+* subnet arithmetics (convert mask notation to/from CIDR, compute Network Address, Broadcast address...)
+* subnet aggregation
+* converting 'sh ip route' files to a CSV
+* native IPv6 & IPv4 support
+* IPv4 & IPv6 address information 
 
-- subnettools FILE format is a CSV where each line represent a route ; a route is
--* a subnet
--* a subnet mask
--* a gateway
--* a device
--* a comment 
+## subnettools FILE format is a CSV where each line represent a route ; a route is
+1.  a subnet
+1.  a subnet mask
+1.  a gateway
+1.  a device
+1.  a comment 
 - delimitors, name of the fields describing (prefix, mask, gw, dev, comment) are fully configurable
 - subnettools output format is configurable ; you can configure a FMT (%I %m %D %G %C)
 - subnettools has a default config file (st.conf)
