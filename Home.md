@@ -15,7 +15,7 @@ IPv4/IPv6 subnet calculator, CSV route file manipulation and modification tool
 * native IPv6 & IPv4 support
 * IPv4 & IPv6 address information 
 
-## subnettools FILE format is a CSV where each line represent a route ; a route is
+subnettools FILE format is a CSV where each line represent a route ; a route is
 1.  a subnet
 1.  a subnet mask
 1.  a gateway
