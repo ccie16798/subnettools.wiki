@@ -63,16 +63,16 @@ it should work OK today for most functions
 * %P  : prefix/mask
 %I, %N, %B and %G MAY be followed by a IPv6 address compression level (0, 1, 2, 3)
 
--1 compression level 0 : No compression at all
--1 compression level 1 : remove leading 0
--1 compression level 2 : remove consecutives 16bits blocks of zero
--1 compression level 3 : level 2 + print IPv4 Mapped & IPv4 compatible address in mixed IPv4 / IPv6 format
+1. compression level 0 : No compression at all
+1. compression level 1 : remove leading 0
+1. compression level 2 : remove consecutives 16bits blocks of zero
+1. compression level 3 : level 2 + print IPv4 Mapped & IPv4 compatible address in mixed IPv4 / IPv6 format
 
 The character % MAY be followed by a field width (see printf man pages); this can help to align the results vertically, but please note in case width is smaller
 than ouptut string, it WILL NOT be truncated
 
-EXAMPLE 1 (stupid print):
--------------------------
+### EXAMPLE 1 (stupid print):
+
 [etienne@me]$ ./subnet-tools -fmt "HELLO my mask is %m my prefix is %I ma GW est %G, i say '%C'" route regtest/route_aggipv4
 
 HELLO my mask is 23 my prefix is 10.1.0.0 ma GW est 192.168.1.1, i say 'AGGREGATE'
@@ -83,8 +83,7 @@ HELLO my mask is 24 my prefix is 10.1.3.0 ma GW est 192.168.1.2, i say 'test1'
 
 HELLO my mask is 22 my prefix is 10.1.4.0 ma GW est 192.168.1.2, i say 'AGGREGATE'
 
-EXAMPLE 2 (using field width to align colons):
-----------------------------------------------
+### EXAMPLE 2 (using field width to align colons):
 
         etienne@debian:~/st$ ./subnet-tools -fmt "%-16I;%-3m;%-10D;%-32G" route regtest/route_aggipv6-2 
         2000:1::        ;32 ;eth0/1    ;fe80::254                      
@@ -93,8 +92,8 @@ EXAMPLE 2 (using field width to align colons):
         2001:db9::      ;32 ;eth0/1    ;fe80::251                       
         2001:dba::      ;31 ;eth0/1    ;fe80::251                  
 
-EXAMPLE3 (converting subnets to address ranges)
------------------------------------------------
+### EXAMPLE3 (converting subnets to address ranges)
+
 [etienne@ARODEF subnet_tools]$ ./subnet-tools -fmt "%13I/%2m [%N-%B]" sort regtest/aggipv4 
    
      1.1.1.0/23  [1.1.0.0-1.1.1.255]
@@ -103,8 +102,7 @@ EXAMPLE3 (converting subnets to address ranges)
      10.0.2.0/23 [10.0.2.0-10.0.3.255]
      10.0.4.0/22 [10.0.4.0-10.0.7.255]
 
-EXAMPLE 4 (playing with IPv6 address compression)
--------------------------------------------------
+### EXAMPLE 4 (playing with IPv6 address compression)
 
         etienne@debian:~/st$ ./subnet-tools echo "%I3" 2001::1
         2001::1
@@ -117,22 +115,21 @@ EXAMPLE 4 (playing with IPv6 address compression)
         etienne@debian:~/st$ ./subnet-tools echo "%I3" ::ffff:10.1.1.1 
         ::ffff:10.1.1.1
 
-IP information
-==============
-subnettools ipinfo 'subnet' can give the following informations about 'subnet'
-- network address, last subnet address
-- known prefix membership (IPv6 global addresses, RFC 1918 private subnet, multicast, etc...)
-Decoding of following addresses :
-- Teredo
-- IPv6 multicast (including embedded RP)
-- 6to4
-- ISATAP link-local address
-- IPv4 glop
-- rfc 6052
-- EUI-64 Interface ID
+# IP information
 
-Example :
----------
+subnettools ipinfo 'subnet' can give the following informations about 'subnet'
+* network address, last subnet address
+* known prefix membership (IPv6 global addresses, RFC 1918 private subnet, multicast, etc...)
+Decoding of following addresses :
+* Teredo
+* IPv6 multicast (including embedded RP)
+* 6to4
+* ISATAP link-local address
+* IPv4 glop
+* rfc 6052
+* EUI-64 Interface ID
+
+### Example :
 
         [etienne@ARODEF subnet_tools]$ ./subnet-tools ipinfo 2001:0000:4136:e378:8000:63bf:3fff:fdd2 
         IP version : 6
@@ -161,8 +158,8 @@ Example :
         32-bit group id 0x32 [50]
 
 
-CODING
-======
+# CODING
+
 - in C because i like that, and i know only that
 - coding style is close to linux kernel coding style
 - the first version was a BASH script doing IPAM search and subnet file diff; it was sooooo slow
@@ -172,15 +169,15 @@ CODING
 - original as in i did it myself, without copy&paste 
 - is careful of verifiying every user input value so it doesnt crash
 
-work TODO
-=========
-- make sure everything work (v1.0)
-- fixing file diff (semantics is difficult, what do we want)
-- adding more converters (and fixing IPv6 converters)
-- fixing ECMP in converters (maybe)
-- bitmap printing
-- subnet splitting (before v1.0)
-- implement st_scanf & friends (v0.7)
-- implement progress bar (what is your 1M line aggregation doing??) (before v1.0)
-- recode max-field-length in st_printf.c (remove 1 sprintf)
-- make get_subnet_or_ip & get_single_ip strict, no space allowed; up to the caller to remove unwanted spaces
+# work TODO
+
+* make sure everything work (v1.0)
+* fixing file diff (semantics is difficult, what do we want)
+* adding more converters (and fixing IPv6 converters)
+* fixing ECMP in converters (maybe)
+* bitmap printing
+* subnet splitting (before v1.0)
+* implement st_scanf & friends (v0.7)
+* implement progress bar (what is your 1M line aggregation doing??) (before v1.0)
+* recode max-field-length in st_printf.c (remove 1 sprintf)
+- make get_subnet_or_ip & get_single_ip strict, no space allowed; up to the caller to remove unwanted space
