@@ -37,70 +37,69 @@ Each conversion specification starts with the '%' char
 
 if field length is provided, st_scanf will copy (field_length - 1) chars from input, and add the terminating null byte
 
-WRONG CODE :
+WRONG CODE : `
         char buffer[10];
-        st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars
-RIGHT CODE :
+        st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars `
+RIGHT CODE : `
         char buffer[10];
-        st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0')
+        st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0') `
 
 ## supported conversion specifiers
 
-%s : a char range ending with SPACE (tabs, space, end of line) ; the next pointer must be a pointer to character array that  is  long  enough  to  hold  the  input
+**%s** : a char range ending with SPACE (tabs, space, end of line) ; the next pointer must be a pointer to character array that  is  long  enough  to  hold  the  input
 sequence  and  the terminating null byte ('\0'), which is added automatically
 
-%W : a WORD, a sequence of alphabetic chars; can be followed by another conversion specifier like (%d or %IP) 
+**%W** : a WORD, a sequence of alphabetic chars; can be followed by another conversion specifier like (%d or %IP) 
 for %W and %s, it is a good idea for the caller to specify a field_length, otherwise it will easily crash :
 
-%I : an IP; scan for the longest sequence of IP chars "[0-9][a-f][A-F].:" and tries to interpret ; the next pointer must be a pointer to a 'struct ip_addr'
+**%I** : an IP; scan for the longest sequence of IP chars "[0-9][a-f][A-F].:" and tries to interpret ; the next pointer must be a pointer to a 'struct ip_addr'
 
-%P : a prefix in the form 'IP/mask' ; scan for the longest sequence of IP chars "[0-9][a-f][A-F].:/" and tries to interpret; the next pointer must be a pointer to a 'struct subnet "
+**%P** : a prefix in the form 'IP/mask' ; scan for the longest sequence of IP chars "[0-9][a-f][A-F].:/" and tries to interpret; the next pointer must be a pointer to a 'struct subnet "
 
-%Q : same as %P except that input can be an IPv4 subnet with ending '0's removed, like '10/8, 172.17/16'
+**%Q** : same as %P except that input can be an IPv4 subnet with ending '0's removed, like '10/8, 172.17/16'
 
-%c : a single CHAR; the next pointer must be a pointer to character array
+**%c** : a single CHAR; the next pointer must be a pointer to character array
 
-%d : Matches an optionally signed decimal integer; the next pointer must be a pointer to int (or long int if there is a l type modifier character)
+**%d** : Matches an optionally signed decimal integer; the next pointer must be a pointer to int (or long int if there is a l type modifier character)
 
-%u : Matches an unsigned decimal integer; the next pointer must be a pointer to unsigned int. (or unsigned long if there is a l type modifier character)
+**%u** : Matches an unsigned decimal integer; the next pointer must be a pointer to unsigned int. (or unsigned long if there is a l type modifier character)
 
-%M : a mask; input can either represent 'unsigned int' or a ddn mask '255.255.255.0'
+**%M** : a mask; input can either represent 'unsigned int' or a ddn mask '255.255.255.0'
 
-%[  : Matches a nonempty sequence of characters from the specified set of accepted characters; the next pointer must be a pointer to char, and there  must
+**%[**  : Matches a nonempty sequence of characters from the specified set of accepted characters; the next pointer must be a pointer to char, and there  must
 be enough room for all the characters in the string, plus a terminating null byte.  The usual skip of leading white space is suppressed.  The string
 is to be made up of characters in (or not in) a particular set; the set is defined by the characters between the open  bracket  [  character  and  a
 close bracket ] character.  The set excludes those characters if the first character after the open bracket is a circumflex (^).  To include a close
-bracket in the set, make it the first character after the open bracket or the circumflex; any other position will end the set.  The hyphen character
--  is  also special; when placed between two other characters, it adds all intervening characters to the set.  To include a hyphen, make it the last
+bracket in the set, make it the first character after the open bracket or the circumflex; any other position will end the set.  The hyphen character `-`  is  also special; when placed between two other characters, it adds all intervening characters to the set.  To include a hyphen, make it the last
 character before the final close bracket.  For instance, [^]0-9-] means the set "everything except close bracket, zero through  nine,  and  hyphen".
 The string ends with the appearance of a character not in the (or, with a circumflex, in) set or when the field width runs out
 
-%S : same as '%s' but the pointer MUST not represent an IP 
+** %S ** : same as '%s' but the pointer MUST not represent an IP 
 st_scanf("1.1.1.1", "%S", string) WILL return 0
 
 # Pattern matching chars
 
 
 st_scanf() define the 3 following additional sequences 
-[abcde-h] : any one of the chars in the brackets; see '%[' above; note that special chars ARE NOT interpreted inside a char range
-.         : matches ANY character
-(expr)    : a sequence to match; can containes one conversion specifier with '?' like
+`[abcde-h]` : any one of the chars in the brackets; see '%[' above; note that special chars ARE NOT interpreted inside a char range
+`.`         : matches ANY character
+`(expr)    `: a sequence to match; can containes one conversion specifier with '?' like
 
-st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)
-st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)
+`st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)
+st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-* : the preceding sequence matches 0 or more times
-+ : the preceding sequence matches 1 or more times
-? : the preceding sequence matches 0 or 1 times
-$ : the sequence expansion ends on the "last match" (see below) 
+** `*` ** : the preceding sequence matches 0 or more times
+** + **: the preceding sequence matches 1 or more times
+** ? ** : the preceding sequence matches 0 or 1 times
+** $ ** : the sequence expansion ends on the "last match" (see below) 
 
 if '+' or '*' is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
 for example :
-st_scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860",  ".*$%s", string) will return 'Vlan860' ('Vlan860' is a STRING and ' Vlan860' is not) 
+`st_scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860",  ".*$%s", string) will return 'Vlan860' ('Vlan860' is a STRING and ' Vlan860' is not) `
 it is important to understand AND '&& previous pos CANNOT stop' without that clause, 
-scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860" ".*$%s") would return the last input char '0', which is a valid STRING.
+`scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860" ".*$%s") would return the last input char '0', which is a valid STRING. `
 
 
 ## Understand '(expr)*' expansion, specifically '.*' expansion
@@ -114,17 +113,18 @@ For example '.*' can match EVERY input string to its end but that interpretation
 expansion will end on the first occurence of that char
 st_scanf("abcdefghijk", ".*g"); expansion ends after 'abcdefg' 
 
+`
 etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*a%I"                                                                         
 sto_sscanf : Exiting loop with expr '.' matched 3 times, found 0 objects so far
 1.1.1.1       
 etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*e%I"
 sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
-
+`
 ## if next sequence is a conversion specifier :
 
 "(expr)*%I"
 ==> for each char, it tries to determine if "remain" is an IP; for example :
-st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1"
+`st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1" `
 "(expr)*%s" 
 ==> on first non-space char
 "(expr)*%[
@@ -133,20 +133,20 @@ st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1"
 ==> on the first non matching char (so '.*%c' is illegal) 
 "(expr)%S"
 ==> on the first string that do not represent an IP
-scanf("1.1.1.1 toto",  ".*%S", string) will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion
+`scanf("1.1.1.1 toto",  ".*%S", string) will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion `
 
 ## if next sequence is an expr (EXPR)
 
 expansion will end if the complete EXPR matches
 
 pattern matching is done 'char by char' by default so ".*STRING" is not what you think it is :
-st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I") will return 0 (expansion ends on second char 'a') 
+`st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I") will return 0 (expansion ends on second char 'a') 
 etienne@debian:~/st$ ./subnet-tools -D scanf:3 scanf " a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I" 
 sto_sscanf : Exiting loop with expr '.' matched 1 times, found 0 objects so far
 sto_sscanf : in[2]=' ', != fmt[3]='b', exiting
-
+`
 if you want expansion to end on 'abcd', write it :       
-st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*(abcd) %I") will return 1, IP will be set to 2.2.2.2
+`st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*(abcd) %I") will return 1, IP will be set to 2.2.2.2 `
 
 
 # Debugging your pattern
