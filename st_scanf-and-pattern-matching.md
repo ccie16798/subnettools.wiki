@@ -96,7 +96,7 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-***** : the preceding sequence matches 0 or more times
+ \* : the preceding sequence matches 0 or more times
 
 **+**: the preceding sequence matches 1 or more times
 
