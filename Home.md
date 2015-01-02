@@ -33,6 +33,17 @@ subnettools FILE format is a CSV where each line represent a route ; a route is
 * subnettools has a debug system (subnettools -D help), mostly helped me to create it
 * subnettools has a small regression testing suite
 
+# getting and installing
+
+git clone https://github.com/ccie16798/subnettools
+
+or download a "release" from 
+
+[download](https://github.com/ccie16798/subnettools/releases)
+make
+
+./subnet-tools h
+
 # LIMITS
 
 * file size : more than enough (aggretated a 8millions line CSV in 2-3minutes)
