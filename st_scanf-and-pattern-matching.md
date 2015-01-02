@@ -96,7 +96,7 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-**\*** : the preceding sequence matches 0 or more times
+***** : the preceding sequence matches 0 or more times
 
 **+**: the preceding sequence matches 1 or more times
 
@@ -117,7 +117,7 @@ it is important to understand AND '&& previous pos CANNOT stop' without that cla
 ## Understand '(expr)\*' expansion, specifically '.\*' expansion
 
 when does (expr)\* expansion ends?? that is not an easy question, and there could be more than one correct answer;  
-For example '.*' can match EVERY input string to its end but that interpretation would be uninteresting (though correct)
+For example '.\*' can match EVERY input string to its end but that interpretation would be uninteresting (though correct)
 (expr)\* expansion ends obviously if 'expr' doesnt match input buffer of course, but even if it matches st_scanf() will stop it before :
 
 ## if next sequence is a regular char :
@@ -136,19 +136,24 @@ etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*e%I"
 
 sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
 `
+
 ## if next sequence is a conversion specifier :
 
-"(expr)*%I"
+**"(expr)*%I"**
 
 ==> for each char, it tries to determine if "remain" is an IP; for example :
 `st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1" `
-"(expr)*%s" 
+
+**"(expr)*%s"** 
 ==> on first non-space char
-"(expr)*%[
+
+**"(expr)*%[**
 ==> on the first match of the char range
-"(expr)*%c"
+
+**"(expr)*%c"**
 ==> on the first non matching char (so '.*%c' is illegal) 
-"(expr)%S"
+
+**"(expr)%S"**
 ==> on the first string that do not represent an IP
 `scanf("1.1.1.1 toto",  ".*%S", string)` 
 will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion
