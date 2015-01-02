@@ -74,7 +74,7 @@ bracket in the set, make it the first character after the open bracket or the ci
 character before the final close bracket.  For instance, [^]0-9-] means the set "everything except close bracket, zero through  nine,  and  hyphen".
 The string ends with the appearance of a character not in the (or, with a circumflex, in) set or when the field width runs out
 
-** %S ** : same as '%s' but the pointer MUST not represent an IP 
+**%S** : same as '%s' but the pointer MUST not represent an IP 
 st_scanf("1.1.1.1", "%S", string) WILL return 0
 
 # Pattern matching chars
@@ -82,7 +82,9 @@ st_scanf("1.1.1.1", "%S", string) WILL return 0
 
 st_scanf() define the 3 following additional sequences 
 `[abcde-h]` : any one of the chars in the brackets; see '%[' above; note that special chars ARE NOT interpreted inside a char range
+
 `.`         : matches ANY character
+
 `(expr)    `: a sequence to match; can containes one conversion specifier with '?' like
 
 `st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)
@@ -90,10 +92,13 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-** `*` ** : the preceding sequence matches 0 or more times
-** + **: the preceding sequence matches 1 or more times
-** ? ** : the preceding sequence matches 0 or 1 times
-** $ ** : the sequence expansion ends on the "last match" (see below) 
+**`*`** : the preceding sequence matches 0 or more times
+
+**+**: the preceding sequence matches 1 or more times
+
+**?** : the preceding sequence matches 0 or 1 times
+
+**$** : the sequence expansion ends on the "last match" (see below) 
 
 if '+' or '*' is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
 for example :
