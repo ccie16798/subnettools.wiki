@@ -92,7 +92,7 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-**`*`** : the preceding sequence matches 0 or more times
+***** : the preceding sequence matches 0 or more times
 
 **+**: the preceding sequence matches 1 or more times
 
@@ -100,14 +100,14 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 **$** : the sequence expansion ends on the "last match" (see below) 
 
-if '+' or '*' is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
+if '+' or `'*'` is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
 for example :
 `st_scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860",  ".*$%s", string) will return 'Vlan860' ('Vlan860' is a STRING and ' Vlan860' is not) `
 it is important to understand AND '&& previous pos CANNOT stop' without that clause, 
 `scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860" ".*$%s") would return the last input char '0', which is a valid STRING. `
 
 
-## Understand '(expr)*' expansion, specifically '.*' expansion
+## Understand '(expr)*' expansion, specifically '`.*`' expansion
 
 when does (expr)* expansion ends?? that is not an easy question, and there could be more than one correct answer;  
 For example '.*' can match EVERY input string to its end but that interpretation would be uninteresting (though correct)
@@ -138,7 +138,8 @@ sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
 ==> on the first non matching char (so '.*%c' is illegal) 
 "(expr)%S"
 ==> on the first string that do not represent an IP
-`scanf("1.1.1.1 toto",  ".*%S", string) will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion `
+`scanf("1.1.1.1 toto",  ".*%S", string)` 
+will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion
 
 ## if next sequence is an expr (EXPR)
 
