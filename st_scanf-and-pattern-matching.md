@@ -37,11 +37,14 @@ Each conversion specification starts with the '%' char
 
 if field length is provided, st_scanf will copy (field_length - 1) chars from input, and add the terminating null byte
 
-WRONG CODE : `
-        char buffer[10];
+WRONG CODE : 
+
+`        char buffer[10];
         st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars `
-RIGHT CODE : `
-        char buffer[10];
+
+RIGHT CODE : 
+
+`        char buffer[10];
         st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0') `
 
 ## supported conversion specifiers
@@ -80,7 +83,8 @@ st_scanf("1.1.1.1", "%S", string) WILL return 0
 # Pattern matching chars
 
 
-st_scanf() define the 3 following additional sequences 
+st_scanf() define the 3 following additional sequences : 
+ 
 `[abcde-h]` : any one of the chars in the brackets; see '%[' above; note that special chars ARE NOT interpreted inside a char range
 
 `.`         : matches ANY character
@@ -92,7 +96,7 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-***** : the preceding sequence matches 0 or more times
+**"*"** : the preceding sequence matches 0 or more times
 
 **+**: the preceding sequence matches 1 or more times
 
