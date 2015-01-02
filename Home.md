@@ -16,6 +16,7 @@ subnettools includes also includes for developpers :
 * CSV route files simplification (duplicates removal, sorting)
 * subnet arithmetics (convert mask notation to/from CIDR, compute Network Address, Broadcast address...)
 * subnet aggregation
+* subnet splitting (supports multiple levels)
 * converting 'sh ip route' files to a CSV
 * native IPv6 & IPv4 support
 * IPv4 & IPv6 address information 
@@ -175,16 +176,43 @@ Decoding of following addresses :
         T=1, dynamically assigned prefix
         Embedded RP Address : 2001:db8:beef:feed::3
         32-bit group id 0x32 [50]
+# subnet splitting
 
+subnet-tools can split a prefix with mutliple levels;
+
+` 
+./subnet-tools split 10.1.2.0/24 2  ==> means we split in two subnets
+
+10.1.2.0/25
+
+10.1.2.128/25
+` 
+
+If more than one level is provided for example '2,2,4' means we split 10.1.2.0/24 in 2, then we split each /25 in 2, and split the resulting /26 in 4 :
+
+` [etienne@ARODEF subnet_tools]$ ./subnet-tools split 10.1.2.0/24 2,2,4
+
+10.1.2.0/25;10.1.2.0/26;10.1.2.0/28
+
+10.1.2.0/25;10.1.2.0/26;10.1.2.16/28
+
+10.1.2.0/25;10.1.2.0/26;10.1.2.32/28
+
+10.1.2.0/25;10.1.2.0/26;10.1.2.48/28
+
+10.1.2.0/25;10.1.2.64/26;10.1.2.64/28
+
+...
+` 
 
 # CODING
 
-- in C because i like that, and i know only that
+- it is written in C because i like that, and i know only that
 - coding style is close to linux kernel coding style
 - the first version was a BASH script doing IPAM search and subnet file diff; it was sooooo slow
 - will never be rewriten in C++, java, perl, etc...
 - some code is clearly NIH; but i don't want to rely on linux or specific libraries so obvious functions a recoded
-- all code is original except a few MACROs (from linux kernel); 
+- all code is original except a few MACROs (from linux kernel) and some doc (from scanf, printf man pages) 
 - original as in i did it myself, without copy&paste 
 - is careful of verifiying every user input value so it doesnt crash
 
