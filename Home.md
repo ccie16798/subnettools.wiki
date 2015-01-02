@@ -35,14 +35,17 @@ subnettools FILE format is a CSV where each line represent a route ; a route is
 
 # getting and installing
 
-git clone https://github.com/ccie16798/subnettools
+`git clone https://github.com/ccie16798/subnettools `
 
-or download a "release" from 
+or download a "release" from : 
 
-[download](https://github.com/ccie16798/subnettools/releases)
-make
+[https://github.com/ccie16798/subnettools/releases](https://github.com/ccie16798/subnettools/releases)
 
-./subnet-tools h
+then type : 
+
+`make`
+
+`./subnet-tools h `
 
 # LIMITS
 
