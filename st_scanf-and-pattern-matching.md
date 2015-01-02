@@ -96,7 +96,7 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
-**"*"** : the preceding sequence matches 0 or more times
+**\*** : the preceding sequence matches 0 or more times
 
 **+**: the preceding sequence matches 1 or more times
 
@@ -104,34 +104,42 @@ st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
 
 **$** : the sequence expansion ends on the "last match" (see below) 
 
-if '+' or `'*'` is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
+if '+' or '\*' is preceded by a special '$' char, than means expansion will stop on the last time : (pos CAN stop AND previous pos CANNOT stop)
 for example :
+
 `st_scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860",  ".*$%s", string) will return 'Vlan860' ('Vlan860' is a STRING and ' Vlan860' is not) `
+
 it is important to understand AND '&& previous pos CANNOT stop' without that clause, 
+
 `scanf("i L2     10.73.0.6/32 [115/200] via 10.73.10.106, 5d08h, Vlan860" ".*$%s") would return the last input char '0', which is a valid STRING. `
 
 
-## Understand '(expr)*' expansion, specifically '`.*`' expansion
+## Understand '(expr)\*' expansion, specifically '.\*' expansion
 
-when does (expr)* expansion ends?? that is not an easy question, and there could be more than one correct answer;  
+when does (expr)\* expansion ends?? that is not an easy question, and there could be more than one correct answer;  
 For example '.*' can match EVERY input string to its end but that interpretation would be uninteresting (though correct)
-(expr)* expansion ends obviously if 'expr' doesnt match input buffer of course, but even if it matches st_scanf() will stop it before :
+(expr)\* expansion ends obviously if 'expr' doesnt match input buffer of course, but even if it matches st_scanf() will stop it before :
 
 ## if next sequence is a regular char :
 
-expansion will end on the first occurence of that char
+expansion will end on the first occurence of that char :
+
 st_scanf("abcdefghijk", ".*g"); expansion ends after 'abcdefg' 
 
 `
 etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*a%I"                                                                         
+
 sto_sscanf : Exiting loop with expr '.' matched 3 times, found 0 objects so far
 1.1.1.1       
+
 etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*e%I"
+
 sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
 `
 ## if next sequence is a conversion specifier :
 
 "(expr)*%I"
+
 ==> for each char, it tries to determine if "remain" is an IP; for example :
 `st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1" `
 "(expr)*%s" 
@@ -149,13 +157,16 @@ will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an 
 
 expansion will end if the complete EXPR matches
 
-pattern matching is done 'char by char' by default so ".*STRING" is not what you think it is :
-`st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I") will return 0 (expansion ends on second char 'a') 
+pattern matching is done 'char by char' by default so ".\*STRING" is not what you think it is :
+
+`st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I") will return 0 (expansion ends on second char 'a') `
+
 etienne@debian:~/st$ ./subnet-tools -D scanf:3 scanf " a 1.1.1.1 abcd 2.2.2.2", ".*abcd %I" 
 sto_sscanf : Exiting loop with expr '.' matched 1 times, found 0 objects so far
 sto_sscanf : in[2]=' ', != fmt[3]='b', exiting
 `
-if you want expansion to end on 'abcd', write it :       
+if you want expansion to end on 'abcd', write it :    
+
 `st_scanf(" a 1.1.1.1 abcd 2.2.2.2", ".*(abcd) %I") will return 1, IP will be set to 2.2.2.2 `
 
 
