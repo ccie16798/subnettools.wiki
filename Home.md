@@ -223,6 +223,4 @@ If more than one level is provided for example '2,2,4' means we split 10.1.2.0/2
 * adding more converters (and fixing IPv6 converters)
 * fixing ECMP in converters (maybe)
 * bitmap printing
-* subnet splitting (before v1.0)
 * implement progress bar (what is your 1M line aggregation doing??) (before v1.0)
-* recode max-field-length in st_printf.c (remove 1 sprintf)
