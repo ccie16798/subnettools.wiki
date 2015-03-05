@@ -204,6 +204,26 @@ If more than one level is provided for example '2,2,4' means we split 10.1.2.0/2
 
 ...
 ` 
+Another way to split is by a list of subnet masks :
+ 
+` etienne@debian:~/st$ ./subnet-tools split2 10.0.0.0/24 25,27
+
+10.0.0.0/25;10.0.0.0/27
+
+10.0.0.0/25;10.0.0.32/27
+
+10.0.0.0/25;10.0.0.64/27
+
+10.0.0.0/25;10.0.0.96/27
+
+10.0.0.128/25;10.0.0.128/27
+
+10.0.0.128/25;10.0.0.160/27
+
+10.0.0.128/25;10.0.0.192/27
+
+10.0.0.128/25;10.0.0.224/27
+`
 
 # CODING
 
