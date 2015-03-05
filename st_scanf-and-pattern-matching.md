@@ -70,7 +70,7 @@ sequence  and  the terminating null byte ('\0'), which is added automatically
 
 **%d** : Matches an optionally signed decimal integer; the next pointer must be a pointer to int (or long int if there is a l type modifier character)
 
-**%x** : %x : matches and unsigned hexadecimal integer; string may or may not start with '0x'; the next pointer must be a pointer to unsigned int (or short/long int depending on type modifier)
+**%x** : matches and unsigned hexadecimal integer; string may or may not start with '0x'; the next pointer must be a pointer to unsigned int (or short/long int depending on type modifier)
 
 **%u** : Matches an unsigned decimal integer; the next pointer must be a pointer to unsigned int. (or unsigned long if there is a l type modifier character)
 
@@ -197,7 +197,8 @@ subnet-tools -D scanf:3 scanf INPUT FMT
 
 # examples
 
-NHOP & DEVICE of 'sh ipv6 route' ".*(via) (%I)?.*(%[^, ])?"   
+NHOP & DEVICE of 'sh ipv6 route' : ".*(via) (%I)?.*(%[^, ])?" 
+  
 prefix, GW, DEV of 'sh ip route' ".*%P.*(via) %I.*$%S" 
 etienne@debian:~/st$  ./subnet-tools scanf  "S       194.51.71.149 [2/0] via 10.64.1.98, ezrezr, Vlan347"   ".*%I.*(via) %I.*$%S"
 194.51.71.149 10.64.1.98 Vlan347
