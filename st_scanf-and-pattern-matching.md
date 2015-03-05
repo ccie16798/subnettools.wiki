@@ -202,7 +202,6 @@ NHOP & DEVICE of 'sh ipv6 route' : ".*(via) (%I)?.*(%[^, ])?"
 prefix, GW, DEV of 'sh ip route' ".*%P.*(via) %I.*$%S" 
 
 etienne@debian:~/st$  ./subnet-tools scanf  "S       194.51.71.149 [2/0] via 10.64.1.98, ezrezr, Vlan347"   
-
 ".*%I.*(via) %I.*$%S"
 
 194.51.71.149 10.64.1.98 Vlan347
