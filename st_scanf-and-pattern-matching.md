@@ -19,11 +19,11 @@ no further input is read, and scanf() returns. A sequence may be :
 2. A conversion specification, which commences with a '%' (percent) character.  A sequence of characters from the input is converted according to  this
 specification,  and  the result is placed in the corresponding pointer argument.  If the next item of input does not match the conversion specification
 tion, the conversion fails this is a matching failure.
-3. a sequence of chars surrounded by ( ) (an expression in st_scanf) 
-4. a sequence of chars surrounded by  [ ]  (a char range)
-5. the special char '.' that matches any input char
+3. A sequence of chars surrounded by ( ) (an expression in st_scanf) 
+4. A sequence of chars surrounded by  [ ]  (a char range)
+5. The special char '.' that matches any input char
 
-1 & 2 are scanf() compliant but 3+ are ist_scanf()  additions
+1 & 2 are scanf() compliant but 3+ are st_scanf()  additions
 in st_scanf, a sequence can be followed by a special 'sequence multiplier'  (see below)
 
 ## conversions specifiers
@@ -98,8 +98,8 @@ expr can alse the form of '(expr_1|expr_2|...|expr_n)' ; the first expr to match
 
 An expr can containes one conversion specifier with '?' like
 
-`st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)
-st_scanf("1.1.1.0 2.2.2.2", "%I (%s )?%I", &ip, &device, &nhop)`
+`st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%S )?%I", &ip, &device, &nhop)
+st_scanf("1.1.1.0 2.2.2.2",         "%I (%S )?%I", &ip, &device, &nhop)`
 
 ## sequence multiplier
 
@@ -168,7 +168,7 @@ sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
 **"(expr)*%c"**
 ==> on the first non matching char (so '.*%c' is illegal) 
 
-**"(expr)%S"**
+**"(expr)*%S"**
 ==> on the first string that do not represent an IP
 `scanf("1.1.1.1 toto",  ".*%S", string)` 
 will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion
