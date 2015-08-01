@@ -17,7 +17,8 @@ subnettools includes also includes for developpers :
 * subnet arithmetics (convert mask notation to/from CIDR, compute Network Address, Broadcast address...)
 * subnet aggregation
 * subnet splitting (supports multiple levels)
-* converting 'sh ip route' files to a CSV
+* converting 'sh ip route' files to a CSV (cisco IOS, NX-OS, Palo Alto, Checkpoint Gaia)
+* covnerting 'sh ip bgp' files to CSV (cisco IOS)
 * native IPv6 & IPv4 support
 * IPv4 & IPv6 address information 
 
@@ -59,8 +60,8 @@ then type :
 
 it should work OK today for most functions
 
-# CSV format 
-
+# Input CSV format 
+for subnettools commands working on CSV files, please note the file format :
 * Input subnet/routes files SHOULD have a CSV header describing its structure (prefix, mask,, GW, comment, etc...)
 * Input subnet/routes files without a CSV header are assumed to be : prefix;mask;GW;comment or prefix;mask;comment
 * default CSV header is "prefix;mask;device;GW;comment"
@@ -69,6 +70,8 @@ it should work OK today for most functions
 * So IPAM CSV header MUST be described in the configuration file
 
 # OUTPUT FMT
+The output of subnettools command working on route files can be dynamically modified by supplying an output FMT
+Some theory first, next some examples :)
 
 * %I  : the prefix
 * %N  : the network address of the prefix
@@ -241,6 +244,5 @@ Another way to split is by a list of subnet masks :
 * make sure everything work (v1.0)
 * fixing file diff (semantics is difficult, what do we want)
 * adding more converters (and fixing IPv6 converters)
-* fixing ECMP in converters (maybe)
 * bitmap printing
 * implement progress bar (what is your 1M line aggregation doing??) (before v1.0)
