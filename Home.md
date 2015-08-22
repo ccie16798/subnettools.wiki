@@ -9,32 +9,65 @@ subnettools includes also includes for developpers :
 - a more powerfull st_scanf variant, that can do pattern matching  (st_sscanf(s, ".*%P.*(via) %I.*$%s", &route.subnet, &route.gw, route.device) )
 [st_scanf pattern matching](https://github.com/ccie16798/subnettools/wiki/st_scanf-and-pattern-matching)
 
-# FEATURES
-* CSV files comparison (common routes, missing routes)
-* CSV subnet file COMMENT extraction from an IPAM file (IPAM format fully dynamic)
-* Random file grepping for subnets
-* CSV route files simplification (duplicates removal, sorting)
-* subnet arithmetics (convert mask notation to/from CIDR, compute Network Address, Broadcast address...)
-* subnet aggregation
-* subnet splitting (supports multiple levels)
-* converting 'sh ip route' files to a CSV (cisco IOS, NX-OS, Palo Alto, Checkpoint Gaia)
-* covnerting 'sh ip bgp' files to CSV (cisco IOS)
-* native IPv6 & IPv4 support
-* IPv4 & IPv6 address information 
+FEATURES
 
-subnettools FILE format is a CSV where each line represent a route ; a route is
-1.  a subnet
-1.  a subnet mask
-1.  a gateway
-1.  a device
-1.  a comment 
+Subnettools is a sotfware intending to help networ engineers manipulating route table and extract information from it; subnettools has :
 
-* delimitors, name of the fields describing (prefix, mask, gw, dev, comment) are fully configurable
-* subnettools output format is configurable ; you can configure a FMT (%I %m %D %G %C)
-* subnettools has a default config file (st.conf)
-* subnettools has a debug system (subnettools -D help), mostly helped me to create it
-* subnettools has a small regression testing suite
+    native IPv6 & IPv4 support
+    IPv4 & IPv6 address information (known subnet membership, decoding of embedded IPs like Teredo)
+    Powerfull pattern matching engine
 
+Subnet arithmetic
+
+    relation IP1 IP2 : prints a relationship between IP1 and IP2
+    split S, <l1,l2,..> : split subnet S l1 times, the result l2 times, and so on..
+    split2 S, <m1,m2,..>: split subnet S with mask m1, then m2, and so on...
+    removesub TYPE O1 S1: remove Subnet S from Object O1; if TYPE=file O1=ile, if TYPE=subnet 01=subnet
+    ipinfo IP|all|IPvX : prints information about IP, or all known subnets (all, IPv4 or IPv6)
+
+Route file simplification
+
+    sort FILE1 : sort CSV FILE1
+    sortby name file : sort CSV file by (prefix|gw|mask), prefix is always a tie-breaker
+    sortby help : print available sort options
+    subnetagg FILE1 : sort and aggregate subnets in CSV FILE1; GW is not checked
+    routeagg FILE1 : sort and aggregate subnets in CSV FILE1; GW is checked
+    simplify1 FILE1 : simplify CSV subnet file FILE1; duplicate or included networks are removed; GW is checked
+    simplify2 FILE1 : simplify CSV subnet file FILE1; prints redundant routes that can be removed
+
+Route file comparison
+
+    compare FILE1 FILE2 : compare FILE1 & FILE2, printing subnets in FILE1 INCLUDED in FILE2
+    missing FILE1 FILE2 : prints subnets from FILE1 that are not covered by FILE2; GW is not checked
+    ipam FILE1 : load IPAM, and print FILE1 subnets with comment extracted from IPAM
+    diff FILE1 FILE2 : diff FILE1 & FILE2 (EXPERIMENTAL)
+    common FILE1 FILE2 : merge CSV subnet files FILE1 & FILE2; prints common routes only; GW isn't checked
+    addfiles FILE1 FILE2: merge CSV subnet files FILE1 & FILE2; prints the sum of both files
+    grep FILE prefix : grep FILE for prefix/mask
+    filter FILE EXPR : grep netcsv FILE using regexp EXPR
+    filter help : prints help about bgp filters
+    bgpfilter FILE EXPR : grep bgp_file FILE using regexp EXPR
+    bgpfilter help : prints help about bgp filters
+
+Miscellaneous route file tools
+
+    print FILE1 : just read & print FILE1; use a -fmt FMT to print CSV fields you want
+    bgpprint FILE1 : just read & print BGP FILE1; use a -fmt FMT to print CSV fields you want
+    sum IPv4FILE : get total number of hosts included in the list of subnets
+    sum IPv6FILE : get total number of /64 subnets included
+
+BGP route file tools
+
+    bgpcmp file1 file2 : show what changed in BGP file file1 & file2
+    bgpsortby name file : sort BGP file by (prefix|gw|MED|LOCALPREF), prefix is always a tie-breaker
+    bgpsortby help : print available sort options
+
+IP route to CSV converters
+
+    convert PARSER FILE1: convert FILE1 to csv using parser PARSER
+    convert help : use 'subnet_tool convert help' for available parsers
+
+subnettools FILE format is a CSV where each line represent a route ; a route is -* a subnet -* a subnet mask -* a gateway -* a device -* a comment 
 # getting and installing
 
 `git clone https://github.com/ccie16798/subnettools `
