@@ -8,6 +8,8 @@ subnettools includes also includes for developpers :
 - a powerfull st_printf variant, that can print IP objects (`st_printf("%I/%M\n", struct ip addr a, unsigned mask); `
 - a more powerfull st_scanf variant, that can do pattern matching  (st_sscanf(s, ".*%P.*(via) %I.*$%s", &route.subnet, &route.gw, route.device) )
 [st_scanf pattern matching](https://github.com/ccie16798/subnettools/wiki/st_scanf-and-pattern-matching)
+
+
 # getting and installing
 
 `git clone https://github.com/ccie16798/subnettools `
