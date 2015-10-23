@@ -20,7 +20,7 @@ no further input is read, and scanf() returns. A sequence may be :
 specification,  and  the result is placed in the corresponding pointer argument.  If the next item of input does not match the conversion specification
 tion, the conversion fails this is a matching failure.
 3. A sequence of chars surrounded by ( ) (an expression in st_scanf) 
-4. A sequence of chars surrounded by  [ ]  (a char range)
+4. A sequence of chars surrounded by  \[ \]  (a char range)
 5. The special char '.' that matches any input char
 
 1 & 2 are scanf() compliant but 3+ are st_scanf()  additions
@@ -202,6 +202,6 @@ NHOP & DEVICE of 'sh ipv6 route' : ".*(via) (%I)?.*(%[^, ])?"
 prefix, GW, DEV of 'sh ip route' ".*%P.*(via) %I.*$%S" 
 
 etienne@debian:~/st$  ./subnet-tools scanf  "S       194.51.71.149 [2/0] via 10.64.1.98, ezrezr, Vlan347"   
-".*%I.*(via) %I.*$%S"
+".*%I.\*(via) %I.*$%S"
 
 194.51.71.149 10.64.1.98 Vlan347
