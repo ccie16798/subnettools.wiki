@@ -5,8 +5,8 @@ subnet file tool !
 IPv4/IPv6 subnet calculator, CSV route file manipulation and modification tool 
 
 subnettools includes also includes for developpers : 
-- a powerfull st_printf variant, that can print IP objects (`st_printf("%I/%M\n", struct ip addr a, unsigned mask); `
-- a more powerfull st_scanf variant, that can do pattern matching  (st_sscanf(s, ".*%P.*(via) %I.*$%s", &route.subnet, &route.gw, route.device) )
+- a powerful st_printf variant, that can print IP objects (`st_printf("%I/%M\n", struct ip addr a, unsigned mask); `
+- a more powerful st_scanf variant, that can do pattern matching  (st_sscanf(s, ".*%P.*(via) %I.*$%s", &route.subnet, &route.gw, route.device) )
 [st_scanf pattern matching](https://github.com/ccie16798/subnettools/wiki/st_scanf-and-pattern-matching)
 
 
@@ -30,9 +30,12 @@ then type :
 
 Subnettools is a sotfware intending to help networ engineers manipulating route table and extract information from it; subnettools has :
 
-    native IPv6 & IPv4 support
-    IPv4 & IPv6 address information (known subnet membership, decoding of embedded IPs like Teredo)
-    Powerfull pattern matching engine
+ 
+    -native IPv6 & IPv4 support
+    -IPv4 & IPv6 address information (known subnet membership, decoding of embedded IPs like Teredo)
+    -Powerful pattern matching engine
+    -route CSV files, bgp route CSV files, IPAM csv files support
+    -CSV filtering, comparing, conversion from cisco etc...
 
 ## Subnet arithmetic
 
@@ -132,17 +135,18 @@ Some theory first, next some examples :)
 The character % MAY be followed by a field width (see printf man pages); this can help to align the results vertically, but please note in case width is smaller
 than ouptut string, it WILL NOT be truncated
 
-### EXAMPLE 1 (stupid print):
+### EXAMPLE 1 (convert to static ip route config):
+      [etienne@ARODEF subnet_tools]$ ./subnet-tools -fmt "ip route %I %M %G name %C" print regtest/route_aggipv4
+      ip route prefix mask GW name comment
+      ip route 10.1.0.0 255.255.255.0 192.168.1.1 name test1
+      ip route 10.1.1.0 255.255.255.0 192.168.1.1 name test1
+      ip route 10.1.2.0 255.255.255.0 192.168.1.1 name test1
+      ip route 10.1.3.0 255.255.255.0 192.168.1.2 name test1
+      ip route 10.1.4.0 255.255.255.0 192.168.1.2 name test1
+      ip route 10.1.5.0 255.255.255.0 192.168.1.2 name test1
+      ip route 10.1.6.0 255.255.255.0 192.168.1.2 name test1
+      ip route 10.1.7.0 255.255.255.0 192.168.1.2 name test1
 
-[etienne@me]$ ./subnet-tools -fmt "HELLO my mask is %m my prefix is %I ma GW est %G, i say '%C'" route regtest/route_aggipv4
-
-HELLO my mask is 23 my prefix is 10.1.0.0 ma GW est 192.168.1.1, i say 'AGGREGATE'
-
-HELLO my mask is 24 my prefix is 10.1.2.0 ma GW est 192.168.1.1, i say 'test1'
-
-HELLO my mask is 24 my prefix is 10.1.3.0 ma GW est 192.168.1.2, i say 'test1'
-
-HELLO my mask is 22 my prefix is 10.1.4.0 ma GW est 192.168.1.2, i say 'AGGREGATE'
 
 ### EXAMPLE 2 (using field width to align colons):
 
