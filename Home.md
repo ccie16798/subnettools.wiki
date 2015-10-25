@@ -283,8 +283,6 @@ Another way to split is by a list of subnet masks :
 
 # work TODO
 
-* make sure everything work (v1.0)
-* fixing file diff (semantics is difficult, what do we want)
 * adding more converters (and fixing IPv6 converters)
 * bitmap printing
-* implement progress bar (what is your 1M line aggregation doing??) (before v1.0)
+* statistic module
