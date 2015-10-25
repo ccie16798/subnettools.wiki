@@ -31,11 +31,11 @@ then type :
 Subnettools is a sotfware intending to help networ engineers manipulating route table and extract information from it; subnettools has :
 
  
-    -native IPv6 & IPv4 support
-    -IPv4 & IPv6 address information (known subnet membership, decoding of embedded IPs like Teredo)
-    -Powerful pattern matching engine
-    -route CSV files, bgp route CSV files, IPAM csv files support
-    -CSV filtering, comparing, conversion from cisco etc...
+    *native IPv6 & IPv4 support
+    *IPv4 & IPv6 address information (known subnet membership, decoding of embedded IPs like Teredo)
+    **Powerful pattern matching engine
+    *route CSV files, bgp route CSV files, IPAM csv files support
+    *CSV filtering, comparing, conversion from cisco etc...
 
 ## Subnet arithmetic
 
