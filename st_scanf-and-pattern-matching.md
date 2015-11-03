@@ -40,11 +40,13 @@ if field length is provided, st_scanf will copy (field_length - 1) chars from in
 WRONG CODE : 
 
 `        char buffer[10];
+
         st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars `
 
 RIGHT CODE : 
 
 `        char buffer[10];
+
         st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0') `
 
 ## supported conversion specifiers
@@ -96,10 +98,12 @@ st_scanf() define the 3 following additional sequences :
 
 expr can alse the form of '(expr_1|expr_2|...|expr_n)' ; the first expr to match will stop the pattern engine
 
-An expr can containes one conversion specifier with '?' like
+An expr can also contain conversion specifiers like; you should use this only with '?' multiplier
 
 `st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%S )?%I", &ip, &device, &nhop)
 st_scanf("1.1.1.0 2.2.2.2",         "%I (%S )?%I", &ip, &device, &nhop)`
+
+==> on the second case, since device is not found, device will be set to NUL char
 
 ## sequence multiplier
 
