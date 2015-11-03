@@ -39,15 +39,13 @@ if field length is provided, st_scanf will copy (field_length - 1) chars from in
 
 WRONG CODE : 
 
-`        char buffer[10];
-
-        st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars `
+`        char buffer[10]; `
+`        st_scanf(input, "%s", buffer);  ==> can crash if input has more than 9chars `
 
 RIGHT CODE : 
 
-`        char buffer[10];
-
-        st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0') `
+`        char buffer[10];`
+`        st_scanf(input, "%10s", buffer);  ==> cannot crash ; will copy NINE char from input and add the terminating null byte ('\0') `
 
 ## supported conversion specifiers
 
