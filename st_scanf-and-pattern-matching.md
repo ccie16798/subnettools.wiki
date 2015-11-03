@@ -136,8 +136,8 @@ would be uninteresting (though correct)
 
 .\* expansion ends based on the REMAINING chars of FMT (we call that REMAIN)
 
-if next sequence is a regular char :
-***
+_if next sequence is a regular char :_
+
 expansion will end on the first occurence of that char :
 st_scanf("abcdefghijk", ".*g"); expansion ends after 'abcdefg' 
 
@@ -152,9 +152,7 @@ etienne@debian:~/st$  ./subnet-tools -D scanf:3 scanf  "cdea1.1.1.1"   ".*e%I"
 sto_sscanf : Exiting loop with expr '.' matched 2 times, found 0 objects so far
 `
 
-if next sequence is a conversion specifier :
-
-***
+_if next sequence is a conversion specifier :_
 
 **"(expr)*%I"**
 
@@ -175,9 +173,7 @@ if next sequence is a conversion specifier :
 `scanf("1.1.1.1 toto",  ".*%S", string)` 
 will set string to 'toto'; it will not set '.1.1.1', even if '.1.1.1' is not an IP; st_scanf detects that "1.1.1.1" is an IP and thus skip the whole "1.1.1.1" string in its expansion
 
-if next sequence is an expr (EXPR)
-
-***
+_if next sequence is an expr (EXPR)_
 
 expansion will end if the complete EXPR matches
 
