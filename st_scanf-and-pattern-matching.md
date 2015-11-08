@@ -97,6 +97,12 @@ st_scanf() define the 3 following additional sequences :
 `(expr)    `: a sequence to match;
 
 expr can alse the form of '(expr_1|expr_2|...|expr_n)' ; the first expr to match will stop the pattern engine
+Please note the following limitations (subnettools v1.5)
+- Expression CANNOT be nested
+- Expression CANNOT include a sequence multiplier
+- in case a parenthesis or multiplier char is found inside an expression, it is handled like a regular char
+
+
 
 An expr can also contain conversion specifiers like; you should use this only with '?' multiplier
 
