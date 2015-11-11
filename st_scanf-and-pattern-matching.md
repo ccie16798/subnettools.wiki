@@ -24,7 +24,7 @@ tion, the conversion fails this is a matching failure.
 5. The special char '.' that matches any input char
 
 1 & 2 are scanf() compliant but 3+ are st_scanf()  additions
-in st_scanf, a sequence can be followed by a special 'sequence multiplier'  (see below)
+in st_scanf, a sequence can be followed by a special 'sequence quantifier'  (see below)
 
 ## conversions specifiers
 
@@ -100,19 +100,19 @@ expr can alse the form of '(expr_1|expr_2|...|expr_n)' ; the first expr to match
 
 Please note the following limitations (subnettools v1.5)
 - Expression CANNOT be nested
-- Expression CANNOT include a sequence multiplier
+- Expression CANNOT include a sequence quantifier
 - in case a parenthesis or multiplier char is found inside an expression, it is handled like a regular char
 
 
 
-An expr can also contain conversion specifiers like; you should use this only with '?' multiplier
+An expr can also contain conversion specifiers like; you should use this only with '?' quantifier
 
 `st_scanf("1.1.1.0 vlan55 2.2.2.2", "%I (%S )?%I", &ip, &device, &nhop)
 st_scanf("1.1.1.0 2.2.2.2",         "%I (%S )?%I", &ip, &device, &nhop)`
 
 ==> on the second case, since device is not found, device will be set to NUL char
 
-## sequence multiplier
+## sequence quantifier
 
  \* : the preceding sequence matches 0 or more times
 
@@ -133,7 +133,7 @@ st_scanf("1.1.1.0 2.2.2.2",         "%I (%S )?%I", &ip, &device, &nhop)`
 
 
 ## Understand '(expr)\*' expansion, specifically '.\*' expansion
-(in the text below i'm talking about (EXPR)* expansion, but this applies equally to any other multiplier)
+(in the text below i'm talking about (EXPR)* expansion, but this applies equally to any other quantifier)
 
 When does (expr)\* expansion ends??  there are 3 cases to consider :
 ### CASE 1 :  (EXPR)* expansion when expr is not '.'
