@@ -140,6 +140,10 @@ When does (expr)\* expansion ends??  there are 3 cases to consider :
 
 In that case, expansion will end when EXPR doesn't match anymore
 
+that means that scanf("aaaaaaaab", "a*(aab)") doesnt match since 'a*' expansion ends on 'b'
+you probably want to write  and equivalent scanf(""aaaaaaaab", "a{2,}b")
+
+
 ### CASE 2: .\* expansion
 
 This case is more complicated since .\* could match every char in the INPUT string, but that interpretation
