@@ -172,7 +172,7 @@ _if next sequence is a conversion specifier :_
 **"(expr)*%I"**
 
 ==> for each char, it tries to determine if "remain" is an IP; for example :
-`st_scanf("                   1.1.1.1", " *%I", string) will return "1.1.1.1" `
+`st_scanf("                   1.1.1.1", ".*%I", string) will return "1.1.1.1" `
 
 **"(expr)*%s"** 
 ==> on first non-space char
